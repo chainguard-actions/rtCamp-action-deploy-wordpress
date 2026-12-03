@@ -199,7 +199,7 @@ function maybe_install_node_dep() {
 function maybe_run_node_build() {
 
 	[[ -n "$NODE_BUILD_DIRECTORY" ]] && cd "$NODE_BUILD_DIRECTORY"
-	[[ -n "$NODE_BUILD_COMMAND" ]] && bash -c "$NODE_BUILD_COMMAND"
+	[[ -n "$NODE_BUILD_COMMAND" ]] && bash -e -c "$NODE_BUILD_COMMAND"
 	if [[ -n "$NODE_BUILD_SCRIPT" ]]; then
 		cd "$GITHUB_WORKSPACE"
 		chmod +x "$NODE_BUILD_SCRIPT"
@@ -233,7 +233,7 @@ function maybe_install_php_dep() {
 function maybe_run_php_build() {
 
 	[[ -n "$PHP_BUILD_DIRECTORY" ]] && cd "$PHP_BUILD_DIRECTORY"
-	[[ -n "$PHP_BUILD_COMMAND" ]] && bash -c "$PHP_BUILD_COMMAND"
+	[[ -n "$PHP_BUILD_COMMAND" ]] && bash -e -c "$PHP_BUILD_COMMAND"
 
 	if [[ -n "$PHP_BUILD_SCRIPT" ]]; then
 		chmod +x "$PHP_BUILD_SCRIPT"

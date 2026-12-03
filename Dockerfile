@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -38,8 +38,9 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
 
 # Setup composer
 RUN mkdir -p /composer && \
-	curl -sS https://getcomposer.org/installer | \
-	php -- --install-dir=/usr/bin/ --filename=composer
+	curl -fsS https://getcomposer.org/installer -o /tmp/composer-setup.php && \
+	php /tmp/composer-setup.php --install-dir=/usr/bin/ --filename=composer && \
+	rm /tmp/composer-setup.php
 COPY composer.* /composer/
 RUN cd /composer && composer install
 
